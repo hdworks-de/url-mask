@@ -4,7 +4,7 @@ $source = $PSScriptRoot
 if (-not $env:LOCALAPPDATA) { throw 'LOCALAPPDATA is not set.' }
 $target = Join-Path $env:LOCALAPPDATA 'URL-Mask'
 $name = 'urlmask.helper'
-$ids = @('oafbloflogocilggjaoadhndbmhegjfh')
+$ids = @('oafbloflogocilggjaoadhndbmhegjfh', 'effldfghabmmdldgmdafbodigdlkdimm')
 $unpacked = Test-Path -LiteralPath "$source\extension"
 $net = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319"
 
