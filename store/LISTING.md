@@ -17,8 +17,8 @@ Everything to paste into the [developer dashboard](https://chrome.google.com/web
 - Category: Privacy & Security
 - Languages: English (default), German
 - Store icon: `extension/icons/128.png`
-- Screenshots: `images/screenshot-1-en.png` to `screenshot-3-en.png`, for German the `-de` files
-- Small promo tile: `images/promo-440x280-en.png`, for German `promo-440x280-de.png`
+- Screenshots: `images/screenshot-1-en.png` to `screenshot-3-en.png`, for both languages
+- Small promo tile: `images/promo-440x280-en.png`, for both languages
 
 ### Description (English)
 
