@@ -1,85 +1,68 @@
-# URL Mask
+<h1 align="center">
+  <img src="docs/assets/logo.svg" alt="URL-Mask. Cover sensitive URLs and Tabs" width="340">
+</h1>
 
-Covers the address bar and the tabs in Chrome, so nobody watching your screen share can see which page is open.
+**A privacy mask for Chrome on Windows.** One click, and nobody watching your screen share can see which page is open.
 
-Windows only. Requires Chrome 116 or later.
+URL Mask covers the address bar and the tab titles in Chrome while you keep working as usual: clicking, typing and dragging still work. The bars match your toolbar, or you choose your own color, text and tab names. It applies only to the Chrome profile in which you turn it on.
 
-## Install
+![Before and after: the address and the tab titles are covered](store/images/screenshot-2-en.png)
 
-These steps install the extension from this folder. The Chrome Web Store version only needs the helper: download it from [Releases](https://github.com/hdworks-de/url-mask/releases/latest), extract it and run `Install.cmd`.
+> **Before you share:** everything is covered only while the icon shows a green **ON**. Do not enter passwords while the mask is on, because you cannot see the address yourself. Some places [stay visible](docs/guide.md#what-stays-visible), such as the window title in the taskbar.
 
-1. Double-click `Install.cmd`. It builds the small Windows helper and copies everything to `%LOCALAPPDATA%\URL-Mask`. No administrator rights are needed.
-2. Open `chrome://extensions` in Chrome and turn on **Developer mode** in the top right corner.
-3. Click **Load unpacked** and select `%LOCALAPPDATA%\URL-Mask\extension`. Step 1 has already copied this path to your clipboard.
-4. Pin URL Mask through the puzzle icon.
+## Documentation
 
-## Update
+| Document | For | What's inside |
+| --- | --- | --- |
+| [User guide](docs/guide.md) | Everyone | Install, update, use, Chrome profiles, customize, what stays visible, uninstall |
+| [Privacy policy](PRIVACY.md) | Everyone | What is stored, what the extension and the helper do |
+| [Helper notes](helper/README.txt) | Users of the store version | Installing and removing the Windows helper |
+| [Store listing](store/LISTING.md) | Maintainers | Texts, images and steps for the Chrome Web Store |
 
-Run `Install.cmd` again, then click the reload arrow on URL Mask in `chrome://extensions`.
+## At a glance
 
-## Use
+![Your color, your text, your tab names](store/images/screenshot-3-en.png)
 
-Click the icon and flip the switch, or press **Alt+Shift+U**.
+| Part | What it does | Built with |
+| --- | --- | --- |
+| Extension | Icon, popup, settings and the shortcut Alt+Shift+U | Manifest V3, plain JavaScript, German and English |
+| Helper | Draws the bars over Chrome's address bar and tabs, only while the mask is on | C#, .NET Framework, Windows UI Automation |
+| Connection | Passes settings and status between the two on the same PC | Chrome native messaging |
+| Installer | Builds the helper from source, no administrator rights needed | PowerShell |
 
-| Icon | Meaning |
-|---|---|
-| green **ON** | everything you selected is covered in all windows of this Chrome profile |
-| **…** | turning on, or a new window is still being measured |
-| red **!** | not protected: the helper is not running, or it does not recognize the address bar or the tabs. The popup shows the reason. |
-| nothing | off |
+Requires Windows and Chrome 116 or later. Neither part connects to the internet.
 
-The address bar and the tabs keep working: clicking, typing and dragging behave as usual, you just cannot see the text either. The tabs are labeled "Tab 1", "Tab 2" and so on. Ctrl+1 to Ctrl+8 jump straight to them.
+## Repository layout
 
-## Several Chrome profiles
-
-The mask covers only the windows of the Chrome profile (Google account) in which you turn it on, including its Incognito windows. To cover another profile as well, install URL Mask there and turn it on. Each profile has its own settings.
-
-## Please note
-
-- **Check the icon before you share.** Everything is covered only while it shows a green **ON**.
-- **Do not enter passwords while the mask is on.** You cannot see the address or the "Not secure" warning yourself, so you would not notice a fake page.
-- **After Chrome starts**, the address is visible for a moment until the extension is running. The same applies if the helper crashes; it restarts on its own.
-- **After a Chrome update**, the helper may no longer recognize the address bar or the tabs. The red **!** appears in that case.
-
-## Customize
-
-Everything is in the extension's popup:
-
-- **Hide tabs too:** hides tab titles and icons, and the card that appears when you hover over a tab.
-- **Bar:** matches the toolbar or uses a color of your choice.
-- **Text on the bar** and **Text color:** whatever you like. "Insert ad text" writes "Your ad could be here" in yellow on black.
-- **Tab name:** replaces the word "Tab". A single name applies to all tabs and gets a number ("Project 1", "Project 2"). Separate several names with commas to name the tabs in order ("Mail, Demo, Notes"). Names belong to the position, not the page, and apply in every window of the profile.
-- **Language:** automatic (same as Chrome), German or English. The name and description in `chrome://extensions` always follow Chrome's language.
-
-## What stays visible
-
-- the suggestion list while you type in the address bar
-- the preview in the bottom left corner when you hover over a link
-- the window title in the Windows taskbar and in Alt+Tab
-- the tab search list (arrow to the left of the tabs) and the names of tab groups
-- the bookmarks bar
-- the title of windows without an address bar: installed web apps, picture-in-picture and some popups
-- the windows of other Chrome profiles in which the mask is off
-- occasionally a tab for a single frame when you open, close or switch tabs, or change the window between fullscreen, maximized and normal
-
-## Why a helper?
-
-For security reasons, Chrome does not let extensions touch the address bar, so a small Windows program draws the bars. It runs only while the mask is on, uses positions and colors but no addresses or titles, and never goes online. If another window is in front of Chrome, it takes the colors from an image of the top part of the Chrome window. That image stays in memory and is neither saved nor sent. The source code is in `helper/UrlMask.cs`.
-
-## Uninstall
-
-1. Remove URL Mask in `chrome://extensions`.
-2. Run this in PowerShell:
-
-```powershell
-Remove-Item "$env:LOCALAPPDATA\URL-Mask" -Recurse
-Remove-Item "HKCU:\Software\Google\Chrome\NativeMessagingHosts\urlmask.helper"
+```text
+.
+├── README.md                  ← you are here
+├── PRIVACY.md
+├── Install.cmd                ← double-click to install
+├── install.ps1                ← builds and registers the helper
+├── build.ps1                  ← creates the store package and the helper download in dist/
+├── extension/                 ← the Chrome extension
+├── helper/
+│   ├── UrlMask.cs             ← the Windows helper
+│   └── README.txt             ← instructions shipped with the helper download
+├── docs/
+│   ├── guide.md               ← user guide
+│   └── assets/logo.svg
+└── store/                     ← Chrome Web Store texts and images
 ```
+
+## Quick look
+
+1. Double-click `Install.cmd`.
+2. Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and paste the folder path. The installer has already copied it to your clipboard.
+3. Click the URL Mask icon and flip the switch, or press **Alt+Shift+U**.
+
+The [user guide](docs/guide.md) has the details.
 
 ## Author
 
 URL Mask is made by [HD Works](https://hdworks.de).
 
-## Publish
+## Licence
 
-`build.ps1` creates the store package and the helper download in `dist`. The texts, images and steps for the Chrome Web Store are in `store`. The privacy policy is in [PRIVACY.md](PRIVACY.md).
+The project licence is not chosen yet.
