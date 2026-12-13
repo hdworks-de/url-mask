@@ -1,0 +1,11 @@
+{
+  "name": {
+    "message": "URL Mask"
+  },
+  "description": {
+    "message": "Verdeckt Adressleiste und Tabs, solange du den Bildschirm teilst. Nur für Windows, benötigt ein kostenloses Hilfsprogramm."
+  },
+  "command": {
+    "message": "Maske ein- / ausschalten"
+  }
+}

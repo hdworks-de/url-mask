@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_name__",
+  "version": "1.5.2",
+  "description": "__MSG_description__",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAowOks6wpes0NFiBLABxpIK3dF0wrKHnzvo5L0qu0yZY1vTNusOmOZETab1LjRIL6Acn5bef1PkAGMa95xnee0TON36MDvktfdPPVwslcXW9IMGqF7j6bhOmffOSafCukuAQLTWqiWb8GXuGJ6H6hwJbcacDYpqPoHHXk9mEDO0cMLa/rl0jWTkMmu+DfkYU8qr8/PXpSbeFGaQ413juQLcmg/D4lQdn/rDEt9sdIG0fY47zeYyg7x1ljVGZuOhYkmUfLT1V+fBo9mTgCuLI22amVqIWo/CnVeJxcnYnOZRCCm1GFOKlUXOV4zj99CxjLnOddojiLYBWhNxt23J0F6wIDAQAB",
+  "homepage_url": "https://hdworks.de",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "nativeMessaging",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "__MSG_name__",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "commands": {
+    "toggle-mask": {
+      "suggested_key": {
+        "default": "Alt+Shift+U"
+      },
+      "description": "__MSG_command__"
+    }
+  },
+  "default_locale": "en"
+}

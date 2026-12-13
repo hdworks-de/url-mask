@@ -1,0 +1,11 @@
+{
+  "name": {
+    "message": "URL Mask"
+  },
+  "description": {
+    "message": "Covers the address bar and tabs while you share your screen. Windows only, requires a free helper program."
+  },
+  "command": {
+    "message": "Turn mask on / off"
+  }
+}

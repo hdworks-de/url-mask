@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>URL Mask</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <label class="row main"><span data-t="enabled"></span><input type="checkbox" role="switch" id="enabled"></label>
+  <label class="row"><span data-t="tabs"></span><input type="checkbox" role="switch" id="tabs"></label>
+  <p id="status" role="status"></p>
+  <div class="actions">
+    <button id="helper" class="primary" data-t="getHelper" hidden></button>
+    <button id="retry" data-t="retry" hidden></button>
+  </div>
+
+  <fieldset>
+    <legend data-t="color"></legend>
+    <div class="choice">
+      <label><input type="radio" name="style" value="match"><span data-t="match"></span></label>
+      <label><input type="radio" name="style" value="custom"><span data-t="custom"></span></label>
+    </div>
+  </fieldset>
+  <label class="row" id="bar-row"><span data-t="bar"></span><input type="color" id="bar"></label>
+
+  <label class="field"><span data-t="caption"></span><input type="text" id="caption" maxlength="120" spellcheck="false"></label>
+  <label class="field"><span data-t="tabName"></span><input type="text" id="tabName" maxlength="300" spellcheck="false" aria-describedby="tabNameHelp"></label>
+  <p class="hint" id="tabNameHelp" data-t="tabNameHelp"></p>
+  <label class="row"><span data-t="text"></span><input type="color" id="text"></label>
+  <button id="example" data-t="example"></button>
+
+  <div id="preview" aria-hidden="true"><span></span></div>
+
+  <label class="row lang"><span data-t="language"></span>
+    <select id="lang">
+      <option value="auto" data-t="auto"></option>
+      <option value="de">Deutsch</option>
+      <option value="en">English</option>
+    </select>
+  </label>
+  <p class="hint" id="shortcut"></p>
+  <script src="common.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
